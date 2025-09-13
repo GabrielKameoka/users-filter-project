@@ -1,0 +1,57 @@
+<div class="filter">
+  <form (ngSubmit)="onFilter()" #filterForm="ngForm" class="form">
+    <div class="form__name">
+      <mat-form-field class="example-full-width">
+        <mat-label>Nome: </mat-label>
+        <input
+          matInput
+          placeholder="Digite um nome"
+          name="name"
+          [(ngModel)]="filterOptions.name"
+        />
+      </mat-form-field>
+    </div>
+
+    <div class="form__date-picker">
+      <mat-form-field>
+        <mat-label>Data de cadastro</mat-label>
+        <mat-date-range-input [rangePicker]="picker">
+          <input
+            matStartDate
+            placeholder="Data inicial"
+            [(ngModel)]="filterOptions.startDate"
+            name="startDate"
+          />
+          <input
+            matEndDate
+            placeholder="Data final"
+            [(ngModel)]="filterOptions.endDate"
+            name="endDate"
+          />
+        </mat-date-range-input>
+        <mat-datepicker-toggle
+          matIconSuffix
+          [for]="picker"
+        ></mat-datepicker-toggle>
+        <mat-date-range-picker #picker></mat-date-range-picker>
+      </mat-form-field>
+    </div>
+
+    <div class="form__status">
+      <mat-form-field>
+        <mat-label>Status</mat-label>
+        <mat-select [(ngModel)]="filterOptions.status" name="status">
+          <mat-option *ngFor="let status of statusList" [value]="status.value">
+            {{ status.description }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="form__button">
+      <button type="submit" mat-raised-button color="primary">
+        Filtrar
+      </button>
+    </div>
+  </form>
+</div>
